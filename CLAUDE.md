@@ -35,12 +35,14 @@ src/app/                 routes: / (home), /studio, /studio/[slug], /contact
 src/components/hero/     Hero (pinned reel frame), wave.ts (hero-only idle light wave + dust)
 src/components/work/     SelectedWork + FilmRibbon (Home 3D ribbon)
 src/components/studio/   StudioTimeline (edit-suite page) + TimelineTracks (3D tracks)
+src/components/project/  ProjectView (project page: hero, facts, film, frames + lightbox, next)
 src/components/          Nav, Footer, Reticle (cursor), SmoothScroll (Lenis), ProjectTransition
 src/lib/film.ts          shared 35mm shaders + sprocket strip texture
 src/lib/cursor.ts        reticle label store (e.g. "View", "Play")
 src/lib/use3D.ts         WebGL / reduced-motion / narrow-screen checks
-src/data/work.json       generated project list (16 projects); src/data/projects.ts types it
-public/work/<slug>/      still.webp (2.39:1), NN.webp gallery, preview.mp4 (films)
+src/data/work.json       generated project list (16 projects); src/data/projects.ts types it and
+                         exports helpers (projectHref, findProject, nextProject)
+public/work/<slug>/      still.webp (2.39:1), NN.webp gallery, preview.mp4 (films and LiveLight)
 public/video/            showreel.mp4 + poster
 scripts/                 asset pipeline (see below)
 ```
@@ -56,6 +58,10 @@ scripts/                 asset pipeline (see below)
 - Buttons: `.btn` / `.btn--solid` with `.btn__dot`. Links draw an underline on hover.
 - The reticle cursor hugs links/buttons; anything with `data-cursor="Label"` (or a label set via
   `cursorLabel`) widens it at the pointer with that label. It never snaps to cards.
+- Opening a project always goes through `useProjectTransition()`: pass the still, the project
+  href and the on-screen rect of the frame being clicked. The still grows to full screen, the
+  router moves to `/studio/<slug>`, and the page hero (the same still) takes over.
+- Studio track controls read **Select** / **Show all** (not "S").
 
 ## 3D guardrails
 
@@ -80,14 +86,24 @@ scripts/                 asset pipeline (see below)
 - Never commit secrets, API keys, `.env*` files, or the client's private contact details beyond
   the public studio email already on the site.
 
+## Deployment
+
+- Hosted on **Vercel**, which builds Next.js natively: no `vercel.json`, no environment
+  variables. Every route is pre-rendered (`/`, `/studio`, `/contact`, 16 `/studio/<slug>` pages).
+- **`main` is the production branch.** Work happens on a feature branch with a pull request into
+  `main`; Vercel gives each PR a preview URL. Merging to `main` deploys production.
+- Before merging: `npm run build`, `npm run lint` and `npx tsc --noEmit` must pass.
+
 ## Asset pipeline
 
 Client originals are not in the repo. With a source folder holding `img/` (Behance images,
 numbered 01..70 in portfolio order) and `video/` (the source films):
 
 ```bash
-python scripts/build-work.py <SOURCE>              # stills, galleries, previews, work.json
-bash scripts/render-reel.sh <SOURCE>/video [music]  # showreel from scripts/reel-cuts.txt
+python scripts/build-work.py <SOURCE>                     # stills, galleries, film frames, previews, work.json
+bash scripts/render-reel.sh <SOURCE>/video <music.mp3>     # showreel from scripts/reel-cuts.txt
 ```
 
-Requires Python 3 with Pillow, and ffmpeg on PATH.
+Requires Python 3 with Pillow, and ffmpeg on PATH. Every shot, preview and film frame was chosen
+so that none shows burned-in subtitles or a person's name caption; keep it that way. The reel's
+music is credited and licensed in HANDOFF.md.

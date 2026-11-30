@@ -2,6 +2,13 @@
 
 Last updated: 2026-11-30. Read `CLAUDE.md` first for stack, commands and conventions.
 
+## Deploy
+
+- Vercel, production branch **`main`**. Import the GitHub repo in Vercel (framework preset
+  Next.js, default settings, no environment variables).
+- The current work is on `site-build` in PR #1. Merging it into `main` publishes production;
+  until then Vercel builds a preview for the PR.
+
 ## What this is
 
 A portfolio site for asquared (Ashen Attanayake): films, photography and design. Three pages in
