@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { featured } from "@/data/projects";
+import { featured, projectHref } from "@/data/projects";
 import { cursorLabel } from "@/lib/cursor";
 import { use3D } from "@/lib/use3D";
 import { useProjectTransition } from "@/components/ProjectTransition";
@@ -48,7 +48,7 @@ export default function SelectedWork() {
     (i: number, rect: Rect) => {
       const p = featured[i];
       cursorLabel.set(null);
-      open({ src: p.still, title: p.name, meta: `${p.client} · ${p.craft} · ${p.year}`, rect });
+      open({ src: p.still, href: projectHref(p.slug), rect });
     },
     [open]
   );

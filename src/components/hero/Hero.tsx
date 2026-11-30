@@ -8,7 +8,7 @@ import s from "./Hero.module.css";
 
 // Hero: focus-pull headline, a 2.39:1 reel frame that opens from a slit, then grows to full
 // screen as the page scrolls while the two lines part like letterbox bars. The reel then holds
-// for the rest of the pin with its title and a full-reel control (the cut has no audio yet).
+// for the rest of the pin with its title, a sound toggle and a full-reel control.
 
 const EXPAND = 0.62; // share of the pin spent opening the frame; the rest holds the reel
 const REEL = "/video/showreel.mp4"; // CLIENT SLOT: the real reel (H.264 1080p + AV1, or a stream URL)
@@ -31,6 +31,7 @@ export default function Hero() {
   const video = useRef<HTMLVideoElement>(null);
   const tc = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const sound = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const hero = root.current!, stage = hero.firstElementChild as HTMLElement, rv = reel.current!, sl = slot.current!, f = vf.current!;
@@ -155,6 +156,14 @@ export default function Hero() {
   };
 
 
+  const toggleSound = () => {
+    const v = video.current, btn = sound.current;
+    if (!v || !btn) return;
+    v.muted = !v.muted;
+    btn.setAttribute("aria-pressed", String(!v.muted));
+    btn.firstChild!.textContent = v.muted ? "Sound on " : "Sound off ";
+  };
+
   const onStageClick = (e: React.MouseEvent) => {
     if ((e.target as Element).closest("a, button")) return;
     if (cursorLabel.get() === "Play") playFull();
@@ -207,6 +216,9 @@ export default function Hero() {
         <div ref={reelUi} className={s.reelUi}>
           <h2><small>Showreel 2026</small>Work in motion</h2>
           <div className={s.actions}>
+            <button ref={sound} className="btn" type="button" aria-pressed="false" onClick={toggleSound}>
+              Sound on <span className="btn__dot" aria-hidden="true">&#9834;</span>
+            </button>
             <button className="btn btn--solid" type="button" onClick={playFull}>
               Watch the full reel <span className="btn__dot" aria-hidden="true">&#9654;</span>
             </button>

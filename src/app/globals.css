@@ -120,23 +120,15 @@ button { font: inherit; color: inherit; }
 .cur[data-mode="label"] em { opacity: 1; }
 
 /* ============ project transition ============ */
-.pt { position: fixed; inset: 0; z-index: 70; }
+.pt { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.pt[data-phase="from"], .pt[data-phase="full"] { pointer-events: auto; }
 .pt__frame {
   position: fixed; overflow: hidden; background: #000;
-  transition: left 0.75s var(--ease), top 0.75s var(--ease), width 0.75s var(--ease), height 0.75s var(--ease), border-radius 0.75s var(--ease);
+  transition: left 0.75s var(--ease), top 0.75s var(--ease), width 0.75s var(--ease), height 0.75s var(--ease),
+    border-radius 0.75s var(--ease), opacity 0.6s var(--ease);
 }
 .pt__frame img { width: 100%; height: 100%; object-fit: cover; }
-.pt__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(5, 5, 5, 0.85)); opacity: 0; transition: opacity 0.6s var(--ease) 0.35s; }
-.pt[data-phase="full"] .pt__frame::after { opacity: 1; }
-.pt__body {
-  position: fixed; left: var(--edge); right: var(--edge); bottom: clamp(32px, 8vh, 88px);
-  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
-  opacity: 0; translate: 0 20px; transition: opacity 0.6s var(--ease), translate 0.6s var(--ease);
-}
-.pt[data-phase="full"] .pt__body { opacity: 1; translate: 0 0; transition-delay: 0.45s; }
-.pt__meta { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2); }
-.pt__title { font-family: var(--display); font-weight: 300; font-size: clamp(3rem, 9vw, 9rem); line-height: 0.95; letter-spacing: -0.02em; }
-.pt__note { color: var(--ink-2); margin-bottom: 10px; }
+.pt[data-phase="leave"] .pt__frame { opacity: 0; }
 
 /* ============ footer ============ */
 .footer { position: relative; z-index: 1; padding: 40px var(--edge) 44px; border-top: 1px solid var(--line); }
@@ -149,5 +141,5 @@ button { font: inherit; color: inherit; }
 /* ============ reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
   .cur { display: none; }
-  .pt__frame, .pt__body { transition: none; }
+  .pt__frame { transition: none; }
 }

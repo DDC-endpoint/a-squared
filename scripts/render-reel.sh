@@ -30,7 +30,7 @@ fc+="${cat_in}concat=n=$i:v=1:a=0,eq=contrast=1.05:saturation=0.94,fade=t=in:st=
 if [ -n "$MUSIC" ]; then
   # music bed: fade in/out, loudness-normalised for the web
   args+=(-i "$MUSIC")
-  fc+=";[$i:a]atrim=0:$total,asetpts=N/SR/TB,afade=t=in:st=0:d=0.6,afade=t=out:st=$(python -c "print(round($total-1.5,2))"):d=1.5,loudnorm=I=-16:TP=-1.5:LRA=11[aud]"
+  fc+=";[$i:a]atrim=0:$total,asetpts=N/SR/TB,afade=t=in:st=0:d=0.6,afade=t=out:st=$(python -c "print(round($total-0.6,2))"):d=0.6,loudnorm=I=-16:TP=-1.5:LRA=11[aud]"
   ffmpeg -v error -y "${args[@]}" -filter_complex "$fc" -map "[out]" -map "[aud]" \
     -c:v libx264 -preset slow -crf 26 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$OUT"
 else

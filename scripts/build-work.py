@@ -68,6 +68,17 @@ def preview(src, t, d, dst, crop=None):
 def save(im, path, q=80):
     im.save(path, "WEBP", quality=q, method=6)
 
+def video_gallery(src, times, crop, d):
+    out = []
+    vf = (f"{crop}," if crop else "") + "scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900"
+    for i, t in enumerate(times, 1):
+        tmp = os.path.join(SP, "vframe.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", src, "-frames:v", "1", "-vf", vf, tmp], check=True)
+        im = Image.open(tmp).convert("RGB")
+        save(im, os.path.join(d, f"{i:02d}.webp"), 78)
+        out.append({"src": f"/work/{os.path.basename(d)}/{i:02d}.webp", "w": im.width, "h": im.height})
+    return out
+
 def gallery(nums, d):
     out = []
     for i, n in enumerate(nums, 1):
@@ -84,23 +95,23 @@ QN_CROP = "crop=1920:864:0:108"
 
 # name, client, craft, year, still recipe, gallery image numbers, preview, featured
 P = [
-    dict(slug="waves", name="Waves", client="Train with Seya", craft="Film", year=2026,
+    dict(slug="waves", frames=(V("yt_FHdklKdRVOs.mp4"), [7.0, 30.5, 15.8, 67.0, 126.5, 131.6], None), name="Waves", client="Train with Seya", craft="Film", year=2026,
          still=("video", V("yt_FHdklKdRVOs.mp4"), 15.6, None), gallery=[],
-         preview=(V("yt_FHdklKdRVOs.mp4"), 5.5, 5.0, None), featured=True,
+         preview=(V("yt_FHdklKdRVOs.mp4"), 6.3, 2.6, None), featured=True,
          alt="A lone figure walking across a mirror-flat salt plain at sunset"),
-    dict(slug="district-council", name="The District Council", client="Interact District 3220", craft="Film", year=2022,
+    dict(slug="district-council", frames=(V("yt_L9abC0Gj7qE.mp4"), [81.0, 96.0, 224.0, 248.5, 329.0, 385.0], None), name="The District Council", client="Interact District 3220", craft="Film", year=2022,
          still=("video", V("yt_L9abC0Gj7qE.mp4"), 81.0, None), gallery=[],
-         preview=(V("yt_L9abC0Gj7qE.mp4"), 80.5, 4.5, None), featured=True,
+         preview=(V("yt_L9abC0Gj7qE.mp4"), 80.5, 3.0, None), featured=True,
          alt="A young man in a suit raising a camera on a sunlit terrace"),
-    dict(slug="fly-blue", name="Fly Blue Town Hall", client="Hilton", craft="Film", year=2021,
+    dict(slug="fly-blue", frames=(V("ccv_Qn3i5kR7wPg.mp4"), [6.0, 25.5, 20.5, 30.5, 45.5, 60.5], QN_CROP), name="Fly Blue Town Hall", client="Hilton", craft="Film", year=2021,
          still=("video", V("ccv_Qn3i5kR7wPg.mp4"), 6.0, QN_CROP), gallery=[],
          preview=(V("ccv_Qn3i5kR7wPg.mp4"), 5.0, 5.0, QN_CROP),
          alt="A ballroom washed in blue light, the audience facing a stage screen"),
-    dict(slug="interflash", name="Interflash '25", client="Interact District 3220", craft="Film", year=2025,
+    dict(slug="interflash", frames=(V("yt_R4_BT8MCbwE.mp4"), [3.0, 79.0, 92.0, 105.0, 118.0, 131.0], "crop=1664:936:1088:0"), name="Interflash '25", client="Interact District 3220", craft="Film", year=2025,
          still=("video", V("yt_R4_BT8MCbwE.mp4"), 54.0, "crop=2238:936:801:0"), gallery=[],
          preview=(V("yt_R4_BT8MCbwE.mp4"), 50.0, 5.0, "crop=1664:936:1088:0"),
          alt="Violet stage graphics for an LED wall"),
-    dict(slug="visual-trail", name="Visual Trail", client="Media Crew", craft="Film", year=2022,
+    dict(slug="visual-trail", frames=(V("ccv_M4YB-LCTXPt.mp4"), [20.0, 40.0, 105.5, 132.5, 158.5, 190.0], M4YB_CROP), name="Visual Trail", client="Media Crew", craft="Film", year=2022,
          still=("video", V("ccv_M4YB-LCTXPt.mp4"), 159.0, M4YB_CROP), gallery=[],
          preview=(V("ccv_M4YB-LCTXPt.mp4"), 131.5, 5.0, M4YB_CROP),
          alt="A crowd dancing at a beach party under coloured lights"),
@@ -157,12 +168,15 @@ for p in P:
         im = cover(load(n), W, H, fy)
     save(im, os.path.join(d, "still.webp"))
     g = gallery(p["gallery"], d) if p["gallery"] else []
+    if p.get("frames"):
+        g = video_gallery(*p["frames"], d)
     prev = None
     if p.get("preview"):
         src, t, dur, crop = p["preview"]
         preview(src, t, dur, os.path.join(d, "preview.mp4"), crop)
         prev = f"/work/{p['slug']}/preview.mp4"
-    data.append({k: p[k] for k in ("slug", "name", "client", "craft", "year", "alt")} |
+    FILMS = {"waves": "FHdklKdRVOs", "district-council": "L9abC0Gj7qE", "interflash": "R4_BT8MCbwE", "livelight": "eluPyZbFOys"}
+    data.append({k: p[k] for k in ("slug", "name", "client", "craft", "year", "alt")} | {"film": FILMS.get(p["slug"])} |
                 {"still": f"/work/{p['slug']}/still.webp", "preview": prev, "gallery": g, "featured": bool(p.get("featured"))})
     print("ok", p["slug"], len(g), "preview" if prev else "")
 

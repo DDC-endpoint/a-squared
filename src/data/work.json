@@ -6,9 +6,41 @@
   "craft": "Film",
   "year": 2026,
   "alt": "A lone figure walking across a mirror-flat salt plain at sunset",
+  "film": "FHdklKdRVOs",
   "still": "/work/waves/still.webp",
   "preview": "/work/waves/preview.mp4",
-  "gallery": [],
+  "gallery": [
+   {
+    "src": "/work/waves/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/waves/02.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/waves/03.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/waves/04.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/waves/05.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/waves/06.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
   "featured": true
  },
  {
@@ -18,9 +50,41 @@
   "craft": "Film",
   "year": 2022,
   "alt": "A young man in a suit raising a camera on a sunlit terrace",
+  "film": "L9abC0Gj7qE",
   "still": "/work/district-council/still.webp",
   "preview": "/work/district-council/preview.mp4",
-  "gallery": [],
+  "gallery": [
+   {
+    "src": "/work/district-council/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/district-council/02.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/district-council/03.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/district-council/04.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/district-council/05.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/district-council/06.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
   "featured": true
  },
  {
@@ -30,9 +94,41 @@
   "craft": "Film",
   "year": 2021,
   "alt": "A ballroom washed in blue light, the audience facing a stage screen",
+  "film": null,
   "still": "/work/fly-blue/still.webp",
   "preview": "/work/fly-blue/preview.mp4",
-  "gallery": [],
+  "gallery": [
+   {
+    "src": "/work/fly-blue/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/fly-blue/02.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/fly-blue/03.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/fly-blue/04.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/fly-blue/05.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/fly-blue/06.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
   "featured": false
  },
  {
@@ -42,9 +138,41 @@
   "craft": "Film",
   "year": 2025,
   "alt": "Violet stage graphics for an LED wall",
+  "film": "R4_BT8MCbwE",
   "still": "/work/interflash/still.webp",
   "preview": "/work/interflash/preview.mp4",
-  "gallery": [],
+  "gallery": [
+   {
+    "src": "/work/interflash/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/interflash/02.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/interflash/03.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/interflash/04.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/interflash/05.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/interflash/06.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
   "featured": false
  },
  {
@@ -54,9 +182,41 @@
   "craft": "Film",
   "year": 2022,
   "alt": "A crowd dancing at a beach party under coloured lights",
+  "film": null,
   "still": "/work/visual-trail/still.webp",
   "preview": "/work/visual-trail/preview.mp4",
-  "gallery": [],
+  "gallery": [
+   {
+    "src": "/work/visual-trail/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/visual-trail/02.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/visual-trail/03.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/visual-trail/04.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/visual-trail/05.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/visual-trail/06.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
   "featured": false
  },
  {
@@ -66,6 +226,7 @@
   "craft": "Photography",
   "year": 2024,
   "alt": "A bride and groom in garlands, a ceremony detail and a black and white family moment",
+  "film": null,
   "still": "/work/weddings/still.webp",
   "preview": null,
   "gallery": [
@@ -99,6 +260,7 @@
   "craft": "Photography",
   "year": 2025,
   "alt": "Three portraits: a woman in warm window light, a man in a white shirt, a woman in black and white",
+  "film": null,
   "still": "/work/portraits/still.webp",
   "preview": null,
   "gallery": [
@@ -147,6 +309,7 @@
   "craft": "Photography",
   "year": 2024,
   "alt": "Toddlers at their first birthday shoots",
+  "film": null,
   "still": "/work/little-ones/still.webp",
   "preview": null,
   "gallery": [
@@ -185,6 +348,7 @@
   "craft": "Photography",
   "year": 2022,
   "alt": "A clock tower silhouetted against an orange sunset",
+  "film": null,
   "still": "/work/places/still.webp",
   "preview": null,
   "gallery": [
@@ -223,6 +387,7 @@
   "craft": "Photography",
   "year": 2022,
   "alt": "A cricket fan waving the Sri Lankan flag against a sunset sky",
+  "film": null,
   "still": "/work/on-the-ground/still.webp",
   "preview": null,
   "gallery": [
@@ -281,6 +446,7 @@
   "craft": "Design",
   "year": 2026,
   "alt": "Three dark posters for the dance show Waves: Echoes We Hold",
+  "film": null,
   "still": "/work/waves-key-art/still.webp",
   "preview": null,
   "gallery": [
@@ -314,6 +480,7 @@
   "craft": "Design",
   "year": 2022,
   "alt": "Stage-lit campaign posters for the Tantalize 2022 show",
+  "film": null,
   "still": "/work/tantalize/still.webp",
   "preview": null,
   "gallery": [
@@ -377,6 +544,7 @@
   "craft": "Design",
   "year": 2022,
   "alt": "Violet campaign posters for the LiveLight 2022 talent show",
+  "film": "eluPyZbFOys",
   "still": "/work/livelight/still.webp",
   "preview": "/work/livelight/preview.mp4",
   "gallery": [
@@ -425,6 +593,7 @@
   "craft": "Design",
   "year": 2026,
   "alt": "Mintpay campaign ads: Black Friday, a fashion partner and a flight partner",
+  "film": null,
   "still": "/work/mintpay/still.webp",
   "preview": null,
   "gallery": [
@@ -473,6 +642,7 @@
   "craft": "Design",
   "year": 2022,
   "alt": "Big-match posters, a vehicle parade badge and a jersey launch",
+  "film": null,
   "still": "/work/battle-of-the-saints/still.webp",
   "preview": null,
   "gallery": [
@@ -521,6 +691,7 @@
   "craft": "Design",
   "year": 2026,
   "alt": "Gig posters for the band Overdoxe",
+  "film": null,
   "still": "/work/overdoxe/still.webp",
   "preview": null,
   "gallery": [

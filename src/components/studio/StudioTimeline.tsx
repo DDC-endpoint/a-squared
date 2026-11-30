@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { CRAFTS, projects, type Craft } from "@/data/projects";
+import { CRAFTS, projectHref, projects, type Craft } from "@/data/projects";
 import { cursorLabel } from "@/lib/cursor";
 import { use3D, useNarrow } from "@/lib/use3D";
 import { useProjectTransition } from "@/components/ProjectTransition";
@@ -51,6 +51,7 @@ export default function StudioTimeline() {
   const timeline = useRef<HTMLDivElement>(null);
   const tcRef = useRef<HTMLSpanElement>(null);
   const progress = useRef(0);
+  const frozen = useRef(false);
   const [slot, setSlot] = useState(0);
   const [running, setRunning] = useState(false);
   const [trackYs, setTrackYs] = useState<(number | null)[]>([null, null, null]);
@@ -79,6 +80,7 @@ export default function StudioTimeline() {
     let raf = 0, last = -1, lastY = scrollY, lastChange = performance.now(), snapping = false, dragging = false;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
+      if (frozen.current) { lastChange = now; return; } // a track change is re-laying out the page
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / span()));
       progress.current = p;
@@ -140,22 +142,29 @@ export default function StudioTimeline() {
   useEffect(() => { prevActive.current = activeIndex; }, [activeIndex]);
   const changeSolo = (c: Craft | null) => {
     const keep = prevActive.current;
+    const nextSeq = ORDER.filter((i) => !c || projects[i].craft === c);
+    const k = Math.max(0, nextSeq.indexOf(keep));
+    // hold the playhead on the kept clip while the section's height changes underneath it
+    frozen.current = true;
+    progress.current = nextSeq.length > 1 ? k / (nextSeq.length - 1) : 0;
     setSolo(c);
+    setPick(k);
+    setSlot(k);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const el = root.current;
-      if (!el) return;
-      const nextSeq = ORDER.filter((i) => !c || projects[i].craft === c);
-      const k = Math.max(0, nextSeq.indexOf(keep));
-      const y = el.getBoundingClientRect().top + scrollY + (nextSeq.length > 1 ? k / (nextSeq.length - 1) : 0) * (el.offsetHeight - innerHeight);
-      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
-      setPick(k);
+      if (el) {
+        const y = el.getBoundingClientRect().top + scrollY + progress.current * (el.offsetHeight - innerHeight);
+        // Lenis caches the page height; re-measure first or it clamps a now-taller page
+        if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y);
+      }
+      requestAnimationFrame(() => { frozen.current = false; });
     }));
   };
 
   const meta = (i: number) => `${projects[i].client} · ${projects[i].craft} · ${projects[i].year}`;
   const openFrom = useCallback((i: number, rect: Rect) => {
     cursorLabel.set(null);
-    open({ src: projects[i].still, title: projects[i].name, meta: meta(i), rect });
+    open({ src: projects[i].still, href: projectHref(projects[i].slug), rect });
   }, [open]);
   const openMonitor = () => {
     const r = monitor.current?.getBoundingClientRect();
@@ -220,7 +229,7 @@ export default function StudioTimeline() {
             />
             <div className={s.playhead} aria-hidden="true"><span /></div>
             {!narrow && (
-              <div className={s.labels} role="group" aria-label="Solo a track">
+              <div className={s.labels} role="group" aria-label="Select a track">
                 {CRAFTS.map((c, t) =>
                   trackYs[t] === null ? null : (
                     <div key={c} className={s.label} style={{ top: trackYs[t]! }}>
@@ -231,10 +240,10 @@ export default function StudioTimeline() {
                         type="button"
                         className={s.solo}
                         aria-pressed={solo === c}
-                        aria-label={solo === c ? `Show all tracks` : `Solo ${c}`}
+                        aria-label={solo === c ? "Show all tracks" : `Select ${c}`}
                         onClick={() => changeSolo(solo === c ? null : c)}
                       >
-                        S
+                        {solo === c ? "Show all" : "Select"}
                       </button>
                     </div>
                   )

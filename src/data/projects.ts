@@ -19,9 +19,17 @@ export type Project = {
   still: string;          // 2.39:1 frame, 2400x1004
   alt: string;
   preview: string | null; // short muted clip, 1280x720
+  film: string | null;    // YouTube id of the full film, if public
   gallery: Image[];
   featured: boolean;
 };
 
 export const projects = work as Project[];
 export const featured = projects.filter((p) => p.featured);
+
+export const projectHref = (slug: string) => `/studio/${slug}`;
+export const findProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const nextProject = (slug: string) => {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
+};

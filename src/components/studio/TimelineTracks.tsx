@@ -169,6 +169,7 @@ function Tracks({ projects, slots, count, progress, onHover, onSelect, onTracks 
   const offset = useRef(0);
   const hovered = useRef<number | null>(null);
   const lastYs = useRef<string>("");
+  const lastSlots = useRef(slots);
 
   const craftIndex = useMemo(() => projects.map((p) => CRAFTS.indexOf(p.craft)), [projects]);
 
@@ -176,6 +177,25 @@ function Tracks({ projects, slots, count, progress, onHover, onSelect, onTracks 
     const d = Math.min(dt, 0.05);
     const film = ruler.current;
     if (!film) return;
+
+    // selecting or clearing a track re-spaces the edit. Keep the clip under the playhead where
+    // it is: shift the whole edit by its slot change so nothing jumps, then let the others close
+    // in or open out around it. Clips that come back grow in place instead of sliding in.
+    if (lastSlots.current !== slots) {
+      const prevSlots = lastSlots.current;
+      lastSlots.current = slots;
+      const activeOld = Math.round(offset.current / P);
+      const anchor = prevSlots.findIndex((sl) => sl === activeOld);
+      // if the clip under the playhead leaves the edit, the page restarts at slot 0 (as the
+      // Studio page scrolls there): rebase onto it the same way, so clips glide in, not the edit
+      const newSlot = anchor === -1 ? 0 : slots[anchor] ?? 0;
+      const shift = newSlot * P - offset.current;
+      offset.current += shift;
+      anim.current.forEach((a) => (a.x += shift));
+      anim.current.forEach((a, i) => {
+        if (prevSlots[i] === null && slots[i] !== null) a.x = (slots[i] as number) * P;
+      });
+    }
     const su = (film.material as THREE.ShaderMaterial).uniforms;
     su.uTime.value += d;
 
