@@ -1,0 +1,545 @@
+[
+ {
+  "slug": "waves",
+  "name": "Waves",
+  "client": "Train with Seya",
+  "craft": "Film",
+  "year": 2026,
+  "alt": "A lone figure walking across a mirror-flat salt plain at sunset",
+  "still": "/work/waves/still.webp",
+  "preview": "/work/waves/preview.mp4",
+  "gallery": [],
+  "featured": true
+ },
+ {
+  "slug": "district-council",
+  "name": "The District Council",
+  "client": "Interact District 3220",
+  "craft": "Film",
+  "year": 2022,
+  "alt": "A young man in a suit raising a camera on a sunlit terrace",
+  "still": "/work/district-council/still.webp",
+  "preview": "/work/district-council/preview.mp4",
+  "gallery": [],
+  "featured": true
+ },
+ {
+  "slug": "fly-blue",
+  "name": "Fly Blue Town Hall",
+  "client": "Hilton",
+  "craft": "Film",
+  "year": 2021,
+  "alt": "A ballroom washed in blue light, the audience facing a stage screen",
+  "still": "/work/fly-blue/still.webp",
+  "preview": "/work/fly-blue/preview.mp4",
+  "gallery": [],
+  "featured": false
+ },
+ {
+  "slug": "interflash",
+  "name": "Interflash '25",
+  "client": "Interact District 3220",
+  "craft": "Film",
+  "year": 2025,
+  "alt": "Violet stage graphics for an LED wall",
+  "still": "/work/interflash/still.webp",
+  "preview": "/work/interflash/preview.mp4",
+  "gallery": [],
+  "featured": false
+ },
+ {
+  "slug": "visual-trail",
+  "name": "Visual Trail",
+  "client": "Media Crew",
+  "craft": "Film",
+  "year": 2022,
+  "alt": "A crowd dancing at a beach party under coloured lights",
+  "still": "/work/visual-trail/still.webp",
+  "preview": "/work/visual-trail/preview.mp4",
+  "gallery": [],
+  "featured": false
+ },
+ {
+  "slug": "weddings",
+  "name": "Weddings",
+  "client": "Private commissions",
+  "craft": "Photography",
+  "year": 2024,
+  "alt": "A bride and groom in garlands, a ceremony detail and a black and white family moment",
+  "still": "/work/weddings/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/weddings/01.webp",
+    "w": 1306,
+    "h": 1600
+   },
+   {
+    "src": "/work/weddings/02.webp",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "/work/weddings/03.webp",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "/work/weddings/04.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "featured": true
+ },
+ {
+  "slug": "portraits",
+  "name": "Portraits",
+  "client": "Private commissions",
+  "craft": "Photography",
+  "year": 2025,
+  "alt": "Three portraits: a woman in warm window light, a man in a white shirt, a woman in black and white",
+  "still": "/work/portraits/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/portraits/01.webp",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "src": "/work/portraits/02.webp",
+    "w": 1068,
+    "h": 1600
+   },
+   {
+    "src": "/work/portraits/03.webp",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "src": "/work/portraits/04.webp",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "src": "/work/portraits/05.webp",
+    "w": 1600,
+    "h": 1068
+   },
+   {
+    "src": "/work/portraits/06.webp",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "src": "/work/portraits/07.webp",
+    "w": 1200,
+    "h": 1600
+   }
+  ],
+  "featured": true
+ },
+ {
+  "slug": "little-ones",
+  "name": "Little Ones",
+  "client": "Private commissions",
+  "craft": "Photography",
+  "year": 2024,
+  "alt": "Toddlers at their first birthday shoots",
+  "still": "/work/little-ones/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/little-ones/01.webp",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "src": "/work/little-ones/02.webp",
+    "w": 600,
+    "h": 900
+   },
+   {
+    "src": "/work/little-ones/03.webp",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "/work/little-ones/04.webp",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "/work/little-ones/05.webp",
+    "w": 1600,
+    "h": 1067
+   }
+  ],
+  "featured": false
+ },
+ {
+  "slug": "places",
+  "name": "Places",
+  "client": "Personal work",
+  "craft": "Photography",
+  "year": 2022,
+  "alt": "A clock tower silhouetted against an orange sunset",
+  "still": "/work/places/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/places/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/work/places/02.webp",
+    "w": 600,
+    "h": 338
+   },
+   {
+    "src": "/work/places/03.webp",
+    "w": 1200,
+    "h": 675
+   },
+   {
+    "src": "/work/places/04.webp",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "src": "/work/places/05.webp",
+    "w": 600,
+    "h": 337
+   }
+  ],
+  "featured": false
+ },
+ {
+  "slug": "on-the-ground",
+  "name": "On the Ground",
+  "client": "Events and matches",
+  "craft": "Photography",
+  "year": 2022,
+  "alt": "A cricket fan waving the Sri Lankan flag against a sunset sky",
+  "still": "/work/on-the-ground/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/on-the-ground/01.webp",
+    "w": 600,
+    "h": 375
+   },
+   {
+    "src": "/work/on-the-ground/02.webp",
+    "w": 600,
+    "h": 900
+   },
+   {
+    "src": "/work/on-the-ground/03.webp",
+    "w": 600,
+    "h": 400
+   },
+   {
+    "src": "/work/on-the-ground/04.webp",
+    "w": 1400,
+    "h": 879
+   },
+   {
+    "src": "/work/on-the-ground/05.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "/work/on-the-ground/06.webp",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "src": "/work/on-the-ground/07.webp",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "src": "/work/on-the-ground/08.webp",
+    "w": 600,
+    "h": 400
+   },
+   {
+    "src": "/work/on-the-ground/09.webp",
+    "w": 600,
+    "h": 400
+   }
+  ],
+  "featured": false
+ },
+ {
+  "slug": "waves-key-art",
+  "name": "Waves Key Art",
+  "client": "Train with Seya",
+  "craft": "Design",
+  "year": 2026,
+  "alt": "Three dark posters for the dance show Waves: Echoes We Hold",
+  "still": "/work/waves-key-art/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/waves-key-art/01.webp",
+    "w": 1080,
+    "h": 1440
+   },
+   {
+    "src": "/work/waves-key-art/02.webp",
+    "w": 1080,
+    "h": 1440
+   },
+   {
+    "src": "/work/waves-key-art/03.webp",
+    "w": 1080,
+    "h": 1440
+   },
+   {
+    "src": "/work/waves-key-art/04.webp",
+    "w": 1080,
+    "h": 1440
+   }
+  ],
+  "featured": false
+ },
+ {
+  "slug": "tantalize",
+  "name": "Tantalize 2022",
+  "client": "APIIT",
+  "craft": "Design",
+  "year": 2022,
+  "alt": "Stage-lit campaign posters for the Tantalize 2022 show",
+  "still": "/work/tantalize/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/tantalize/01.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/02.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/03.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/04.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/05.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/06.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/07.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/tantalize/08.webp",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "src": "/work/tantalize/09.webp",
+    "w": 1131,
+    "h": 1600
+   },
+   {
+    "src": "/work/tantalize/10.webp",
+    "w": 1600,
+    "h": 1600
+   }
+  ],
+  "featured": true
+ },
+ {
+  "slug": "livelight",
+  "name": "LiveLight 2022",
+  "client": "Interact District 3220",
+  "craft": "Design",
+  "year": 2022,
+  "alt": "Violet campaign posters for the LiveLight 2022 talent show",
+  "still": "/work/livelight/still.webp",
+  "preview": "/work/livelight/preview.mp4",
+  "gallery": [
+   {
+    "src": "/work/livelight/01.webp",
+    "w": 1374,
+    "h": 1394
+   },
+   {
+    "src": "/work/livelight/02.webp",
+    "w": 1374,
+    "h": 1394
+   },
+   {
+    "src": "/work/livelight/03.webp",
+    "w": 1374,
+    "h": 1394
+   },
+   {
+    "src": "/work/livelight/04.webp",
+    "w": 1374,
+    "h": 1394
+   },
+   {
+    "src": "/work/livelight/05.webp",
+    "w": 1374,
+    "h": 1394
+   },
+   {
+    "src": "/work/livelight/06.webp",
+    "w": 1374,
+    "h": 1394
+   },
+   {
+    "src": "/work/livelight/07.webp",
+    "w": 1374,
+    "h": 1394
+   }
+  ],
+  "featured": false
+ },
+ {
+  "slug": "mintpay",
+  "name": "Mintpay",
+  "client": "Mintpay",
+  "craft": "Design",
+  "year": 2026,
+  "alt": "Mintpay campaign ads: Black Friday, a fashion partner and a flight partner",
+  "still": "/work/mintpay/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/mintpay/01.webp",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "src": "/work/mintpay/02.webp",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "src": "/work/mintpay/03.webp",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "src": "/work/mintpay/04.webp",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "src": "/work/mintpay/05.webp",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "src": "/work/mintpay/06.webp",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "src": "/work/mintpay/07.webp",
+    "w": 1600,
+    "h": 1600
+   }
+  ],
+  "featured": true
+ },
+ {
+  "slug": "battle-of-the-saints",
+  "name": "Battle of the Saints",
+  "client": "St. Joseph's College",
+  "craft": "Design",
+  "year": 2022,
+  "alt": "Big-match posters, a vehicle parade badge and a jersey launch",
+  "still": "/work/battle-of-the-saints/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/battle-of-the-saints/01.webp",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "src": "/work/battle-of-the-saints/02.webp",
+    "w": 600,
+    "h": 600
+   },
+   {
+    "src": "/work/battle-of-the-saints/03.webp",
+    "w": 600,
+    "h": 600
+   },
+   {
+    "src": "/work/battle-of-the-saints/04.webp",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "src": "/work/battle-of-the-saints/05.webp",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "src": "/work/battle-of-the-saints/06.webp",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "src": "/work/battle-of-the-saints/07.webp",
+    "w": 864,
+    "h": 1080
+   }
+  ],
+  "featured": false
+ },
+ {
+  "slug": "overdoxe",
+  "name": "Overdoxe Live",
+  "client": "Overdoxe",
+  "craft": "Design",
+  "year": 2026,
+  "alt": "Gig posters for the band Overdoxe",
+  "still": "/work/overdoxe/still.webp",
+  "preview": null,
+  "gallery": [
+   {
+    "src": "/work/overdoxe/01.webp",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "src": "/work/overdoxe/02.webp",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "src": "/work/overdoxe/03.webp",
+    "w": 1080,
+    "h": 1350
+   }
+  ],
+  "featured": false
+ }
+]
