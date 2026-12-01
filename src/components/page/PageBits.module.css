@@ -1,0 +1,45 @@
+/* ---------- hero frame ---------- */
+.hero { padding: clamp(96px, 14vh, 128px) var(--edge) clamp(48px, 8vh, 88px); }
+/* title sits inside the frame on wide screens, under it on phones */
+.frame { display: grid; }
+.media, .heroText { grid-area: 1 / 1; }
+.media { position: relative; aspect-ratio: 2.39 / 1; overflow: hidden; border-radius: 4px; background: #000; box-shadow: 0 0 0 1px var(--line); }
+.media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: grade 1.6s var(--ease) both; }
+@keyframes grade { from { opacity: 0; transform: scale(1.06); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+.media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 5, 5, 0.82), transparent 60%); pointer-events: none; }
+.hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(242, 242, 239, 0.85); font-variant-numeric: tabular-nums; }
+.hud span { position: absolute; white-space: nowrap; }
+.tl { left: 16px; top: 14px; display: flex; align-items: center; gap: 8px; }
+.tl b { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: rec 1.6s steps(1) infinite; }
+@keyframes rec { 50% { opacity: 0.25; } }
+.tr { right: 16px; top: 14px; }
+.br { right: 16px; bottom: 14px; color: var(--aqua); }
+.heroText { position: relative; z-index: 2; align-self: end; padding: clamp(16px, 3vw, 44px); padding-bottom: clamp(18px, 4vw, 48px); display: grid; gap: 14px; justify-items: start; }
+.title {
+  font-family: var(--display); font-weight: 300; font-size: clamp(3rem, 10vw, 10rem); line-height: 0.92; letter-spacing: -0.03em;
+  text-wrap: balance; animation: focus 1.3s var(--ease) both;
+}
+.title em { font-style: italic; color: var(--aqua); }
+@keyframes focus { from { opacity: 0; filter: blur(14px); letter-spacing: 0.06em; } to { opacity: 1; filter: none; letter-spacing: -0.03em; } }
+.lead { margin-top: clamp(24px, 4vh, 40px); max-width: 56ch; font-size: 1.05rem; line-height: 1.7; color: var(--ink-2); }
+
+/* ---------- section head ---------- */
+.sectionHead { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 10px 24px; align-items: baseline; margin-bottom: clamp(32px, 6vh, 64px); }
+.num { font-size: 0.75rem; letter-spacing: 0.22em; color: var(--aqua); font-variant-numeric: tabular-nums; }
+.sectionLead { grid-column: 2; max-width: 52ch; font-size: 1rem; line-height: 1.7; color: var(--ink-2); }
+@media (max-width: 640px) { .sectionHead { grid-template-columns: 1fr; } .sectionLead { grid-column: 1; } }
+
+/* ---------- call to action ---------- */
+.cta {
+  margin: clamp(64px, 12vh, 140px) var(--edge) clamp(56px, 10vh, 110px); padding-top: clamp(40px, 7vh, 72px); border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px;
+}
+.ctaTitle { font-family: var(--display); font-weight: 300; font-size: clamp(2.4rem, 6vw, 5.6rem); line-height: 0.95; letter-spacing: -0.025em; max-width: 14ch; }
+.ctaTitle em { font-style: italic; color: var(--aqua); }
+.ctaActions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 640px) {
+  .heroText { grid-area: 2 / 1; padding: 24px 0 0; }
+  .media::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .media img, .title, .tl b { animation: none; } }
