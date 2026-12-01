@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { cursorLabel } from "@/lib/cursor";
 import { projects } from "@/data/projects";
-import { createWave } from "./wave";
+import { createDust } from "./dust";
 import s from "./Hero.module.css";
 
 // Hero: focus-pull headline, a 2.39:1 reel frame that opens from a slit, then grows to full
@@ -61,16 +61,16 @@ export default function Hero() {
     document.fonts.ready.then(() => requestAnimationFrame(start));
     const fallback = window.setTimeout(start, 1200);
 
-    const wave = reduced || !canvas.current ? null : createWave(canvas.current, fine);
-    const onResize = () => { measure(); measureUi(); wave?.resize(); };
+    const dust = reduced || !canvas.current ? null : createDust(canvas.current, fine);
+    const onResize = () => { measure(); measureUi(); dust?.resize(); };
     addEventListener("resize", onResize);
 
-    let mx = -9999, my = -9999, lastMove = 0, overReel = false;
+    let mx = -9999, my = -9999, overReel = false;
     const clip = { x: 0, y: 0, w: 0, h: 0 };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       // the stage is sticky at the top, so viewport coordinates are stage coordinates while it shows
-      mx = e.clientX; my = e.clientY; lastMove = performance.now();
+      mx = e.clientX; my = e.clientY;
     };
     if (fine) addEventListener("pointermove", onMove, { passive: true });
 
@@ -130,7 +130,7 @@ export default function Hero() {
       const inReel = fine && gate > 0.9 && mx >= x && mx <= x + w && my >= y && my <= y + h;
       if (inReel !== overReel) { overReel = inReel; cursorLabel.set(inReel ? "Play" : null); }
 
-      wave?.frame(now, mx, my, lastMove);
+      dust?.frame(now, mx, my);
     };
     raf = requestAnimationFrame(loop);
     v.play().catch(() => {});
@@ -209,7 +209,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <canvas ref={canvas} className={s.wave} aria-hidden="true" />
+        <canvas ref={canvas} className={s.dust} aria-hidden="true" />
 
         <div ref={cue} className={s.cue}><span aria-hidden="true" />Scroll to roll</div>
 

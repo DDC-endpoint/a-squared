@@ -7,12 +7,12 @@
   mask-image: linear-gradient(90deg, transparent, #000 55%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
 }
 .inner { position: relative; width: 100%; }
-.eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 18px; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--aqua); margin-bottom: 18px; }
 .title {
   font-family: var(--display); font-weight: 300; font-size: clamp(3.2rem, 11vw, 11rem); line-height: 0.92; letter-spacing: -0.03em;
   text-wrap: balance; animation: focus 1.3s var(--ease) both;
 }
-.title em { font-style: italic; }
+.title em { font-style: italic; color: var(--aqua); }
 @keyframes focus { from { opacity: 0; filter: blur(14px); letter-spacing: 0.08em; } to { opacity: 1; filter: none; letter-spacing: -0.03em; } }
 .lead { margin-top: 28px; max-width: 46ch; color: var(--ink-2); line-height: 1.6; }
 
@@ -22,14 +22,14 @@
   overflow-wrap: anywhere;
 }
 .email::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor;
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--aqua);
   transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease);
 }
 .email:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 36px; margin-top: 24px; }
 .socials a { display: inline-flex; gap: 8px; padding: 10px 0; color: var(--ink-2); transition: color 0.4s var(--ease); }
-.socials a:hover { color: var(--ink); }
+.socials a:hover { color: var(--aqua); }
 .socials span { transition: transform 0.4s var(--ease); }
 .socials a:hover span { transform: translate(2px, -2px); }
 
