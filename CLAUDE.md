@@ -13,8 +13,7 @@ deprecation notices. (`next dev` writes the same note to `AGENTS.md`, which is g
 ## Stack
 
 - Next.js 16 (App Router, Turbopack, static pages), React 19, TypeScript
-- three 0.187, @react-three/fiber 9, @react-three/drei 10
-- Lenis 1.3 for smooth scroll
+- Lenis 1.3 for smooth scroll. No WebGL: the strips and timeline are flat DOM/CSS.
 - Plain CSS: `src/app/globals.css` (tokens + shared UI) and CSS modules per component. No Tailwind.
 - Fonts: Adomania (local, `src/fonts/`, display) and Poppins (next/font/google, body)
 
@@ -31,15 +30,18 @@ npx tsc --noEmit
 ## Layout
 
 ```
-src/app/                 routes: / (home), /studio, /studio/[slug], /contact
-src/components/hero/     Hero (pinned reel frame), wave.ts (hero-only idle light wave + dust)
-src/components/work/     SelectedWork + FilmRibbon (Home 3D ribbon)
-src/components/studio/   StudioTimeline (edit-suite page) + TimelineTracks (3D tracks)
+src/app/                 routes: / (home), /studio, /studio/[slug], /services, /about, /contact
+src/components/hero/     Hero (pinned reel frame), dust.ts (hero-only film dust)
+src/components/brands/   Brands (placeholder wordmark marquee)
+src/components/work/     SelectedWork (Home flatbed: reels, screen, endless 35mm strip)
+src/components/offer/    Offer (Home "What we offer": three crafts)
+src/components/studio/   StudioTimeline (locked edit suite: photo-editor panels + edit timeline)
 src/components/project/  ProjectView (project page: hero, facts, film, frames + lightbox, next)
+src/components/page/     PageBits (Services/About hero frame, section head, CTA band)
 src/components/          Nav, Footer, Reticle (cursor), SmoothScroll (Lenis), ProjectTransition
-src/lib/film.ts          shared 35mm shaders + sprocket strip texture
+src/lib/scrub.ts         drag / wheel / snap controller for the endless strips
 src/lib/cursor.ts        reticle label store (e.g. "View", "Play")
-src/lib/use3D.ts         WebGL / reduced-motion / narrow-screen checks
+src/data/services.ts     Offer crafts and Services phases (DRAFT copy)
 src/data/work.json       generated project list (16 projects); src/data/projects.ts types it and
                          exports helpers (projectHref, findProject, nextProject)
 public/work/<slug>/      still.webp (2.39:1), NN.webp gallery, preview.mp4 (films and LiveLight)
@@ -51,8 +53,11 @@ scripts/                 asset pipeline (see below)
 
 - Tokens in `:root` of `globals.css`: `--bg #050505`, `--ink #f2f2ef`, accents `--blue #3b5bfd`,
   `--aqua #7fd8c9`, `--green #3ddc7a`, `--ease cubic-bezier(.16,1,.3,1)`, `--edge` page gutter.
-- Colour discipline: the page stays near-black; accent colour appears only in light (the hero's
-  idle wave, the reticle's chromatic ghosts, the playhead, REC dots).
+- Colour: the page stays near-black, but accents carry weight (client request, v2): solid
+  buttons are blue with an aqua hover, links and nav underline in aqua, eyebrows (`.eyebrow`),
+  readouts and tags (`.tag`) in accent, the playhead is aqua (`--playhead`). Crafts are
+  colour-coded everywhere: Film `--film` (blue; small text uses `--film-text`), Photography
+  `--photo` (aqua), Design `--design` (green).
 - Every media frame is 2.39:1. Camera readouts (REC/PGM, timecode, 2.39 : 1) always sit inside
   their frame.
 - Buttons: `.btn` / `.btn--solid` with `.btn__dot`. Links draw an underline on hover.
@@ -62,19 +67,22 @@ scripts/                 asset pipeline (see below)
   href and the on-screen rect of the frame being clicked. The still grows to full screen, the
   router moves to `/studio/<slug>`, and the page hero (the same still) takes over.
 - Studio track controls read **Select** / **Show all** (not "S").
+- Studio is a fixed, non-scrolling page with no footer: it adds `html.locked` and stops Lenis
+  while mounted.
 
-## 3D guardrails
+## Motion guardrails
 
-- One `<Canvas>` per scene, loaded with `next/dynamic` (`ssr: false`) after first paint.
-- Pause offscreen scenes (`frameloop` toggled by an IntersectionObserver).
-- DPR capped at `[1, 1.75]`. Textures sized as drawn.
-- Lenis is the only scroll source; scenes read DOM rects / progress refs, never their own listeners.
-- HTML text stays in the DOM (labels, captions, links). Canvas text only for decorative marks.
-- Every scene has a DOM fallback: reduced motion or no WebGL (`use3D()`).
-- React Compiler lint forbids mutating memoised values in `useFrame`; write uniforms through a
-  mesh ref (`ref.current.material.uniforms`), as `FilmRibbon` and `TimelineTracks` do.
+- Endless strips (Home flatbed, Studio timeline) use `createScrub` from `src/lib/scrub.ts`:
+  position in item units, drag with a throw, magnetic snap, wheel modes ("horizontal" keeps
+  vertical wheel for the page; "all" on the locked Studio). It runs a rAF loop only while moving.
+- Draw by writing transforms in the scrub's `onFrame`, not by React state per frame; set state
+  only when the active item or settled flag changes.
+- Lenis is the only page scroll source. Handled wheel events stop propagation so Lenis never
+  sees them; mark self-scrolling children `data-wheel-native`.
+- Respect `prefers-reduced-motion`: no pins, no marquees, snaps are instant.
+- React Compiler lint forbids reading refs during render and mutating memoised values.
 - Measure layout against the element's own box (`clientWidth`), not `innerWidth`: the Windows
-  scrollbar takes 15px.
+  scrollbar takes 15px. Grid tracks holding a wide belt need `minmax(0, 1fr)`.
 
 ## Content
 
@@ -89,7 +97,7 @@ scripts/                 asset pipeline (see below)
 ## Deployment
 
 - Hosted on **Vercel**, which builds Next.js natively: no `vercel.json`, no environment
-  variables. Every route is pre-rendered (`/`, `/studio`, `/contact`, 16 `/studio/<slug>` pages).
+  variables. Every route is pre-rendered (`/`, `/studio`, `/services`, `/about`, `/contact`, 16 `/studio/<slug>` pages).
 - **`main` is the production branch.** Work happens on a feature branch with a pull request into
   `main`; Vercel gives each PR a preview URL. Merging to `main` deploys production.
 - Before merging: `npm run build`, `npm run lint` and `npx tsc --noEmit` must pass.

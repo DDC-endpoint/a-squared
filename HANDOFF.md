@@ -1,57 +1,81 @@
 # Handoff — asquared website
 
-Last updated: 2026-11-30. Read `CLAUDE.md` first for stack, commands and conventions.
+Last updated: 2026-12-02. Read `CLAUDE.md` first for stack, commands and conventions.
 
 ## Deploy
 
 - Vercel, production branch **`main`**. Import the GitHub repo in Vercel (framework preset
   Next.js, default settings, no environment variables).
-- The current work is on `site-build` in PR #1. Merging it into `main` publishes production;
-  until then Vercel builds a preview for the PR.
+- v2 work is on branch `site-v2` with a PR into `main`. Merging it publishes production; until
+  then Vercel builds a preview for the PR.
 
 ## What this is
 
-A portfolio site for asquared (Ashen Attanayake): films, photography and design. Three pages in
-the nav: **Home**, **Studio** (all work) and **Contact**.
+A portfolio site for asquared (Ashen Attanayake): films, photography and design. Five pages in
+the nav: **Home**, **Studio** (all work), **Services**, **About** and **Contact**. Phones get a
+Menu button that opens a full-screen list.
 
 ## Done
 
-### Home (`/`)
+### Home (`/`), in order
 - **Hero**: focus-pull headline ("We make brands / *cinematic.*"), a 2.39:1 reel frame that
   opens from a slit, then grows to full screen as you scroll while the two lines part. The reel
   holds for the rest of the pin with "Showreel 2026 / Work in motion", a Sound toggle and
-  "Watch the full reel".
-  Camera readouts stay inside the frame at every step.
-- **Background**: a slow belt of the client's stills at 20% opacity; static film grain.
-- **Idle light wave**: after 4 s without mouse movement a soft blue/aqua/green streak sweeps
-  across the hero (touch devices: ambient only). Hero-only canvas, with drifting dust that
-  brightens near the pointer.
-- **Selected Work**: a 3D 35mm film ribbon with 6 featured projects. Scroll winds it; the wave
-  deepens with scroll speed. Hover shows the VIEW reticle and plays the project's preview clip
-  where one exists. Click grows the frame to full screen. DOM grid fallback.
+  "Watch the full reel". Camera readouts stay inside the frame at every step. Behind it: a slow
+  belt of the client's stills at 20% opacity, static film grain, and drifting dust that
+  brightens near the pointer (the coloured idle light wave was removed in v2).
+- **Brands**: one slow marquee of brand wordmarks; pauses on hover, each lights in an accent.
+  The wordmarks are **placeholders** (`src/components/brands/Brands.tsx`).
+- **Selected Work** (flatbed editor, from the client's wireframe): a flat 35mm strip runs under
+  a gate; the frame in the gate plays on the screen above (preview clip once the strip settles,
+  still otherwise), between a feed and a take-up reel that turn with the strip. 6 featured
+  projects, endless loop. Drag or throw the strip and it snaps to the nearest frame; a sideways
+  trackpad swipe or shift + wheel also moves it, while vertical wheel scrolls the page. Arrow
+  buttons, arrow keys, and clicking a frame move it too; clicking the frame in the gate, the
+  screen or "View project" opens the project. Project info sits left-aligned inside the screen;
+  each frame carries craft / year / client tags. The section pins for one screen.
+- **What we offer**: Film, Photography, Design, each with a line, five services and a still;
+  links to Services and Contact. Copy is a draft (`src/data/services.ts`).
 
 ### Studio (`/studio`)
-- An edit suite: a monitor (2.39:1, PGM readouts) shows the project under the playhead; an
-  inspector beside it; three 3D film tracks below (V1 Film, V2 Photography, V3 Design) with a
-  timecode ruler and a fixed centre playhead.
-- Scroll scrubs; the playhead eases onto the nearest clip when scrolling stops. Drag and arrow
-  keys also scrub. Each track label has a **Select** button (it reads **Show all** while
-  selected): the other tracks fold away, the camera moves in, and the clip under the playhead
-  stays put while the rest close in around it. Phones: one track at a time via V1/V2/V3 tabs.
-  Flat fallback without WebGL.
+- A fixed edit suite that fills the screen; the page never scrolls and has no footer.
+- Top, laid out like a photo editor: craft modules (All / Film / Photography / Design),
+  Navigator thumbnail and a project list by craft (left), the viewer with the title, client,
+  year and craft over the image (centre), an RGB histogram of the still and the project's facts
+  as slider rows, Previous / Next and Open project (right).
+- Bottom, a flat edit timeline: V3 Design, V2 Photography, V1 Film (clips colour-coded by craft,
+  thumbnail strips, names) and two decorative audio tracks with waveforms. The aqua playhead
+  stays in the middle; the edit loops endlessly under it. Drag, wheel, trackpad or arrow keys
+  move it and it snaps to the nearest clip; the clip under the playhead shows in the viewer.
+  Each video track has **Select** / **Show all**.
+- Phones: craft tabs, the viewer with a short info row, and the timeline (no side panels).
 
 ### Project pages (`/studio/[slug]`, 16 static pages)
-- Clicking any work card (Home ribbon, Studio monitor or clip, a Next band) grows its still to
+- Clicking any work card (Home flatbed, Studio viewer or clip, a Next band) grows its still to
   full screen and lands on the project page, whose hero is that same still (plus the preview
   clip for films), with the title focusing in.
 - Facts (client, craft, year, frame count), the full film where one is public (click-to-load
   YouTube, no cookies until played), a contact sheet of frames with a lightbox (arrow keys,
   Esc), and a Next project band that opens with the same transition.
 
+### Services (`/services`)
+- Follows the Tones and Colours services page in this site's design system: a 2.39:1 hero frame
+  with the title inside, an intro quote, then Pre-production / Production / Post-production,
+  each a numbered section with a tagline and a marquee of services carrying craft tags, and a
+  closing call to action. Copy and the service list are **drafts** (`src/data/services.ts`).
+
+### About (`/about`)
+- Story, Brand (three principles) and Team (Ashen Attanayake, Founder, plus three "Name TBC"
+  slots with empty 2.39:1 portrait frames). All copy is **placeholder**.
+
 ### Contact (`/contact`)
 - "Roll *camera* with us.", the studio email with a copy button, social links.
 
 ### Site-wide
+- Accents carry more weight since v2: solid buttons are blue (aqua on hover), links and nav
+  underline in aqua, eyebrows, readouts and tags in accent, and crafts are colour-coded
+  (Film blue, Photography aqua, Design green).
+- No WebGL any more: three.js, R3F and drei were removed with the 3D ribbon and tracks.
 - Viewfinder reticle cursor with a chromatic-split trail (desktop only).
 - Lenis smooth scroll; card-to-full-screen transition (`ProjectTransition`).
 - Real content: 16 projects from the client's Behance portfolio, a 30 s showreel cut from the
@@ -68,6 +92,8 @@ the nav: **Home**, **Studio** (all work) and **Contact**.
 
 1. **Confirm content with the client**: every project name, client and year in
    `src/data/work.json` is a draft. Years come from Behance upload dates, not shoot dates.
+   Also: brand logos for the Brands marquee, the service lists and Offer copy
+   (`src/data/services.ts`), and the About story, brand notes, team names, roles and portraits.
 2. **Social links** on Contact are placeholders (generic Instagram/Vimeo/Behance URLs).
 3. **Favicon / share image** not set yet (`/favicon.ico` 404s).
 4. **Project copy**: pages show facts only. Add a short description per project once the
@@ -88,7 +114,11 @@ the nav: **Home**, **Studio** (all work) and **Contact**.
 
 - Chrome throttles a hidden or occluded window to about 2 fps; animations driven by capped
   `dt` then look stuck. Check motion in a visible window or a headless browser.
-- Lenis caches the page height. After changing a section's height (Studio track select),
-  call `window.__lenis.resize()` before `scrollTo`, or it clamps to the old height.
+- Lenis caches the page height; call `window.__lenis.resize()` before `scrollTo` after a
+  section changes height, or it clamps to the old height.
+- Studio locks the page (`html.locked`, Lenis stopped) while mounted and releases it on unmount.
+- The endless strips (Home flatbed, Studio timeline) share `src/lib/scrub.ts`. Wheel events it
+  handles call `stopPropagation`, so Lenis never sees them; add `data-wheel-native` to a child
+  that must scroll itself (the Studio project list does).
 - `next dev` rewrites `AGENTS.md`; it is git-ignored on purpose (its rules live in `CLAUDE.md`).
 - The React Compiler lint rules are strict about mutating memoised values; see `CLAUDE.md`.
