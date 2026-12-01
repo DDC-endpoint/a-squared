@@ -8,6 +8,8 @@ export default function Footer() {
         <a href="mailto:asquared.ashen@gmail.com">asquared.ashen@gmail.com</a>
         <div className="footer__links">
           <Link href="/studio">Studio</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </div>
       </div>
